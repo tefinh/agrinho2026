@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidando da Lavoura</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#609b25;
+      color:#000000;
+    }
+
+    header{
+      background:#489b4c;
+      color:rgb(0, 0, 0);
+      padding:20px;
+      text-align:center;
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:20px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      color:#2e7d32;
+    }
+
+    input, select{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    button{
+      background:#2e7d32;
+      color:white;
+      border:none;
+      padding:12px 20px;
+      border-radius:8px;
+      margin-top:15px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#256628;
+    }
+
+    .resultado{
+      margin-top:15px;
+      padding:15px;
+      background:#e8f5e9;
+      border-radius:8px;
+    }
+
+    footer{
+      text-align:center;
+      padding:15px;
+      background:#1b5e20;
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱Cuidando da Lavoura</h1>
+  <p>Aplicativo para monitoramento agrícola ecológico</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Informações da Plantação</h2>
+
+    <label>Tipo de Plantação</label>
+    <input type="text" id="cultura" placeholder="Ex: Soja">
+
+    <label>Área Plantada (hectares)</label>
+    <input type="number" id="area">
+
+    <label>Quantidade de água utilizada</label>
+    <select id="agua">
+      <option>Baixo</option>
+      <option>Médio</option>
+      <option>Alto</option>
+    </select>
+
+    <button onclick="analisar()">Analisar Sustentabilidade</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <div class="card">
+    <h2>Dicas Sustentáveis</h2>
+
+    <ul>
+      <li>✅ Utilize irrigação por gotejamento</li>
+      <li>✅ Faça rotação de culturas</li>
+      <li>✅ Evite desperdício de água</li>
+      <li>✅ Use fertilizantes orgânicos</li>
+      <li>✅ Preserve áreas verdes</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+    Agro forte é aquele que cultiva a terra com responsabilidade, garantindo um futuro sustentável em equilíbrio entre a produção e o meio ambiente.
+  Agro Sustentável © 2026
+</footer>
+
+<script>
+  function analisar(){
+
+    let cultura = document.getElementById("cultura").value;
+    let area = document.getElementById("area").value;
+    let agua = document.getElementById("agua").value;
+
+    let mensagem = "";
+
+    if(cultura === "" || area === ""){
+      mensagem = "⚠️ Preencha todos os campos.";
+    } else {
+
+      mensagem = `
+        <h3>Resultado da Análise</h3>
+        <p><strong>Cultura:</strong> ${cultura}</p>
+        <p><strong>Área:</strong> ${area} hectares</p>
+        <p><strong>Consumo de água:</strong> ${agua}</p>
+      `;
+
+      if(agua === "Baixo"){
+        mensagem += "<p>🌿 Excelente prática sustentável!</p>";
+      } 
+      else if(agua === "Médio"){
+        mensagem += "<p>💧 Considere otimizar a irrigação.</p>";
+      } 
+      else {
+        mensagem += "<p>⚠️ Alto consumo de água. Recomendamos técnicas sustentáveis.</p>";
+      }
+    }
+
+    document.getElementById("resultado").innerHTML = mensagem;
+  }
+</script>
+
+</body>
+</html>
